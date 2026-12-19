@@ -14,3 +14,89 @@
 @media(max-width:650px){.wrap{width:calc(100% - 30px)}.site-header{height:70px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:69px;right:0;left:0;padding:19px;background:#10141df5;border:1px solid var(--line);border-radius:12px;flex-direction:column;gap:17px}.nav.open{display:flex}.header-cta{display:none}.hero{grid-template-columns:1fr;padding:48px 0 55px;gap:28px}.hero h1{font-size:49px}.portrait-column{height:auto;min-height:0;grid-row:1;gap:12px}.portrait-frame{height:315px;width:280px}.note-top,.note-bottom{align-self:center;max-width:100%}.quick-facts{gap:22px}.section{padding:63px 0}.section-heading{display:block}.section-heading>p{margin-top:13px}.about-grid{grid-template-columns:1fr;gap:22px}.service-grid{grid-template-columns:repeat(2,1fr)}.service-card{min-height:185px}.project-grid{grid-template-columns:1fr}.project-art{height:185px}.process-grid{grid-template-columns:repeat(2,1fr)}.contact-panel{padding:25px;display:block}.contact-links{margin-top:22px;min-width:0}.footer{justify-content:center;text-align:center;flex-direction:column}}
 
 .project-link{display:block;color:inherit;text-decoration:none;cursor:pointer}.project-link:focus-visible{outline:2px solid #9aafff;outline-offset:4px}
+
+/* Mobile-first finishing pass */
+@media (max-width: 900px) {
+  .wrap { width: min(100% - 36px, 720px); }
+  .hero { gap: 28px; }
+  .hero-copy { min-width: 0; }
+  .hero h1 { overflow-wrap: anywhere; }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  html { scroll-padding-top: 76px; }
+  .wrap { width: calc(100% - 32px); }
+  .site-header { width: calc(100% - 32px); height: 68px; }
+  .brand-mark { width: 35px; height: 35px; }
+  .brand-name { font-size: 13px; }
+  .hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 34px 0 46px;
+    gap: 24px;
+  }
+  .portrait-column {
+    grid-row: 1;
+    width: 100%;
+    min-height: 0;
+    gap: 10px;
+  }
+  .portrait-frame {
+    width: min(78vw, 290px);
+    height: min(88vw, 320px);
+    border-radius: 22px;
+  }
+  .float-note { font-size: 9px; padding: 9px 12px; }
+  .hero-copy { text-align: center; }
+  .eyebrow { font-size: 9px; padding: 7px 11px; }
+  .pre-title { margin: 18px 0 5px; font-size: 12px; }
+  .hero h1 { font-size: clamp(36px, 10vw, 48px); line-height: 1.35; letter-spacing: -1.5px; margin-bottom: 12px; }
+  .hero-description { font-size: 12px; line-height: 2.15; margin: 0 auto 20px; }
+  .hero-actions { justify-content: center; gap: 9px; }
+  .button { padding: 12px 15px; font-size: 10px; }
+  .quick-facts { justify-content: center; gap: clamp(14px, 5vw, 24px); margin-top: 27px; }
+  .quick-facts strong { font-size: 20px; }
+  .quick-facts small { font-size: 8px; }
+  .section { padding: 52px 0; }
+  .section-heading { display: block; margin-bottom: 24px; }
+  .section h2 { font-size: clamp(23px, 7vw, 30px); line-height: 1.55; }
+  .section-heading > p { font-size: 10px; line-height: 2.1; margin-top: 9px; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .about-text { font-size: 12px; line-height: 2.25; }
+  .tech-panel { padding: 19px; }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .service-card { min-width: 0; min-height: 0; padding: 16px 13px; }
+  .service-card h3 { font-size: 12px; line-height: 1.8; }
+  .service-card p { font-size: 9px; line-height: 1.9; }
+  .service-icon { margin-bottom: 12px; }
+  .work-heading { display: block; }
+  .filters { margin-top: 16px; }
+  .filter { font-size: 9px; padding: 7px 11px; }
+  .project-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .project-art { height: 170px; }
+  .project-info { padding: 16px; }
+  .project-info p { min-height: 0; }
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .process-grid article { min-width: 0; padding: 16px 13px; }
+  .process-grid h3 { font-size: 12px; }
+  .process-grid p { font-size: 9px; }
+  .contact-panel { padding: 21px 17px; display: block; }
+  .contact-panel h2 { font-size: clamp(22px, 6.5vw, 29px); }
+  .contact-panel p { font-size: 10px; }
+  .contact-links { min-width: 0; margin-top: 18px; }
+  .contact-links b { font-size: 10px; }
+  .footer { gap: 12px; padding: 24px 0 30px; }
+}
+
+@media (max-width: 380px) {
+  .wrap, .site-header { width: calc(100% - 26px); }
+  .brand-name { font-size: 12px; }
+  .hero h1 { font-size: 35px; }
+  .quick-facts { gap: 12px; }
+  .quick-facts small { font-size: 7px; }
+  .service-grid { grid-template-columns: minmax(0, 1fr); }
+  .service-card { padding: 16px; }
+  .process-grid { grid-template-columns: minmax(0, 1fr); }
+}
